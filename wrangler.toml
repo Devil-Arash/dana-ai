@@ -1,0 +1,10 @@
+name = "dana-web-search"
+main = "worker.js"
+compatibility_date = "2026-12-19"
+
+[ai]
+binding = "AI"
+
+[vars]
+SEARCH_PROVIDER = "ceramic"
+AI_GATEWAY_ID = "default"
