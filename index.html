@@ -13,7 +13,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:980px;
 .toolbar{display:flex;gap:8px;flex-wrap:wrap}.softbtn{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:9px 12px;font-size:12px}.softbtn:hover{border-color:var(--accent)}
 .chat{flex:1;min-height:440px;background:linear-gradient(180deg,#141e2b,#101722);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}.chathead{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.chatbody{padding:20px;display:flex;flex-direction:column;gap:15px;overflow:auto;min-height:360px;max-height:calc(100vh - 340px)}
 .msg{max-width:min(82%,720px);padding:13px 15px;border-radius:16px;line-height:1.9;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-start;background:#244d75;border-bottom-left-radius:5px}.msg.bot{align-self:flex-end;background:var(--panel2);border:1px solid #34465c;border-bottom-right-radius:5px}.msg small{display:block;color:var(--muted);font-size:11px;margin-top:8px}.welcome{align-self:stretch;border:1px dashed #42546c;border-radius:16px;padding:18px;background:#172333}.welcome h2{margin:0 0 8px;font-size:17px}.welcome p{color:var(--muted);font-size:13px;line-height:1.9;margin:0}.suggestions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.suggestions button{background:#202f43;color:#cfe6ff;border:1px solid #3a526e;border-radius:999px;padding:8px 11px;font-size:12px}
-.sources{display:grid;gap:9px;margin-top:12px}.source{border:1px solid #3c526b;background:#121d2a;border-radius:12px;padding:11px}.source a{color:#8fc8ff;text-decoration:none;font-size:13px;font-weight:bold}.source p{font-size:12px;line-height:1.8;color:#c4d0de;margin:7px 0}.source .excerpt{border-right:2px solid #68b7ff;padding-right:9px;color:#e3edf8}.source .copy{margin-top:5px;background:#263a50;color:#d9ecff;border:0;border-radius:8px;padding:6px 9px;font-size:11px}
+.sources{display:grid;gap:9px;margin-top:12px}.source{border:1px solid #3c526b;background:#121d2a;border-radius:12px;padding:11px}.source .source-number{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.source a{color:#8fc8ff;text-decoration:none;font-size:13px;font-weight:bold}.source p{font-size:12px;line-height:1.8;color:#c4d0de;margin:7px 0}.source .excerpt{border-right:2px solid #68b7ff;padding-right:9px;color:#e3edf8}.source .copy{margin-top:5px;background:#263a50;color:#d9ecff;border:0;border-radius:8px;padding:6px 9px;font-size:11px}
 .composer{padding:13px;border-top:1px solid var(--line);display:flex;gap:9px;align-items:flex-end}.composer textarea{flex:1;resize:vertical;min-height:48px;max-height:150px;background:#0d1520;border:1px solid #34465c;border-radius:13px;color:var(--text);padding:13px;outline:none;line-height:1.7}.composer textarea:focus,.field input:focus,.field textarea:focus{border-color:var(--accent)}.send{height:48px;padding:0 20px;border:0;border-radius:13px;background:linear-gradient(140deg,#70baff,#8e9bff);color:#071321;font-weight:bold}.hint{text-align:center;color:var(--muted);font-size:11px;line-height:1.8}
 .panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;gap:12px}.panel.open{display:grid}.panel h3{margin:0;font-size:14px}.field{display:grid;gap:6px}.field label{color:var(--muted);font-size:12px}.field input,.field textarea{width:100%;background:#0d1520;border:1px solid #34465c;border-radius:10px;padding:11px;color:var(--text);outline:none}.field textarea{min-height:90px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap}.primary{background:#4b9ee8;border:0;color:#061321;border-radius:10px;padding:10px 14px;font-weight:bold}.secondary{background:#233348;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 14px}.notice{font-size:12px;color:var(--muted);line-height:1.8}.toggleline{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text)}.toggleline input{accent-color:#70baff;width:17px;height:17px}
 @media(max-width:640px){.shell{padding:13px 10px}.brand h1{font-size:16px}.status{font-size:10px;padding:7px 9px}.chatbody{padding:13px;max-height:calc(100vh - 300px)}.msg{max-width:95%;font-size:13px}.composer{padding:9px}.send{padding:0 14px}}
@@ -36,7 +36,8 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:980px;
     <h3>تنظیم جست‌وجوی اینترنتی</h3>
     <div class="field"><label for="workerUrl">آدرس Cloudflare Worker که بعداً منتشر می‌کنی</label><input id="workerUrl" placeholder="https://your-worker.your-name.workers.dev"></div>
     <label class="toggleline"><input id="webEnabled" type="checkbox" checked> وقتی پاسخ محلی مطمئن نبود، جست‌وجوی وب انجام بده</label>
-    <div class="notice">آدرس Worker فقط در همین مرورگر ذخیره می‌شود. جست‌وجوی خودکار این نسخه از Cloudflare Web Search با ارائه‌دهنده Ceramic انجام می‌شود، نه مستقیماً از گوگل. کلیدها و رمزهای Cloudflare را هرگز داخل HTML قرار نده. برای کار کاملاً آفلاین، آدرس را خالی بگذار و این گزینه را خاموش کن.</div>
+    <label class="toggleline"><input id="alwaysSearch" type="checkbox"> حتی اگر پاسخ محلی پیدا شد، وب را هم جست‌وجو کن</label>
+    <div class="notice">پاسخ نهایی از ترکیب نتایج Cloudflare Web Search و مدل Cloudflare Workers AI ساخته می‌شود. ارائه‌دهندهٔ پیش‌فرض Ceramic است، نه گوگل؛ درخواست‌های آنلاین ممکن است هزینه داشته باشند. آدرس Worker فقط در همین مرورگر ذخیره می‌شود و هیچ کلید یا رمز Cloudflare را داخل HTML نگذار. برای حالت کاملاً آفلاین، جست‌وجوی وب را خاموش کن.</div>
     <div class="row"><button class="primary" id="saveSettings">ذخیره تنظیمات</button><button class="secondary" id="testSearch">آزمایش اتصال</button></div>
   </section>
   <section class="panel" id="knowledgePanel">
@@ -347,7 +348,7 @@ const $ = id => document.getElementById(id);
 const STORAGE_KNOW = 'dana_knowledge_v1';
 const STORAGE_SETTINGS = 'dana_settings_v1';
 let customKnowledge = safeParse(localStorage.getItem(STORAGE_KNOW), []);
-let settings = safeParse(localStorage.getItem(STORAGE_SETTINGS), {workerUrl:'',webEnabled:true});
+let settings = safeParse(localStorage.getItem(STORAGE_SETTINGS), {workerUrl:'',webEnabled:true,alwaysSearch:false});
 let busy = false;
 function safeParse(v,f){try{return v?JSON.parse(v):f}catch{return f}}
 function allKnowledge(){return BASE_KNOWLEDGE.concat(customKnowledge||[])}
@@ -385,43 +386,79 @@ function addMessage(text, who='bot', extra=null){
 }
 function renderSources(parent, sources){
   const box=document.createElement('div');box.className='sources';
+  let index=0;
   for(const s of sources||[]){
+    let sourceUrl='';
+    try{const parsed=new URL(String(s.url||''));if(parsed.protocol==='https:'||parsed.protocol==='http:')sourceUrl=parsed.href}catch{}
+    if(!sourceUrl)continue;
+    index++;
     const card=document.createElement('div');card.className='source';
-    const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=s.title||s.url;card.appendChild(a);
-    if(s.excerpt){const p=document.createElement('p');p.className='excerpt';p.textContent='گزیده کوتاه: '+s.excerpt;card.appendChild(p)}
-    else if(s.description){const p=document.createElement('p');p.textContent=s.description;card.appendChild(p)}
-    const cp=document.createElement('button');cp.className='copy';cp.textContent='کپی گزیده';cp.addEventListener('click',()=>navigator.clipboard?.writeText((s.excerpt||s.description||'')+'\nمنبع: '+s.url));card.appendChild(cp);
+    const number=document.createElement('small');number.className='source-number';number.textContent='منبع ['+index+']';card.appendChild(number);
+    const a=document.createElement('a');a.href=sourceUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent=s.title||sourceUrl;card.appendChild(a);
+    const excerpt=String(s.excerpt||s.description||'');
+    if(excerpt){const p=document.createElement('p');p.className='excerpt';p.textContent='گزیده کوتاه: '+excerpt;card.appendChild(p)}
+    const cp=document.createElement('button');cp.className='copy';cp.textContent='کپی گزیده';cp.addEventListener('click',()=>navigator.clipboard?.writeText(excerpt+'\nمنبع: '+sourceUrl));card.appendChild(cp);
     box.appendChild(card);
   }
-  parent.appendChild(box);
+  if(box.childElementCount)parent.appendChild(box);
 }
-function updateCounts(){$('knowledgeCount').textContent='دانش محلی: '+(BASE_KNOWLEDGE.length+customKnowledge.length)+' پاسخ';$('status').textContent=settings.workerUrl&&settings.webEnabled?'● محلی + جست‌وجوی وب':'● آماده در حالت آفلاین'}
-async function askWeb(q){
-  if(!settings.workerUrl||!settings.webEnabled)throw new Error('WEB_NOT_CONFIGURED');
+function updateCounts(){
+  $('knowledgeCount').textContent='دانش محلی: '+(BASE_KNOWLEDGE.length+customKnowledge.length)+' پاسخ';
+  $('status').textContent=settings.workerUrl&&settings.webEnabled?(settings.alwaysSearch?'● وب برای هر پرسش فعال است':'● محلی + جست‌وجوی وب'):'● آماده در حالت آفلاین';
+}
+async function askWeb(q,force=false){
+  if(!settings.workerUrl||(!settings.webEnabled&&!force))throw new Error('جست‌وجوی وب تنظیم نشده یا خاموش است.');
   const url=settings.workerUrl.replace(/\/$/,'');
   const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q})});
-  if(!res.ok)throw new Error('جست‌وجوی وب پاسخ مناسبی نداد (HTTP '+res.status+').');
-  return await res.json();
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok){const detail=[data.error,data.details].filter(Boolean).join(' — ');throw new Error(detail||'جست‌وجوی وب پاسخ مناسبی نداد (HTTP '+res.status+').')}
+  return data;
 }
 async function sendQuestion(q){
-  if(busy||!q.trim())return;busy=true;$('question').value='';addMessage(q,'user');
-  const local=findLocal(q);
-  if(local){addMessage(local.item[1],'bot','پاسخ از دانش محلی · میزان تطبیق '+Math.round(local.score*100)+'٪');busy=false;return}
-  if(settings.workerUrl&&settings.webEnabled){
-    const loading=addMessage('در دانش محلی پاسخ مطمئنی پیدا نکردم؛ دارم در وب جست‌وجو می‌کنم...','bot');
-    try{
-      const data=await askWeb(q);loading.remove();
-      const sources=(data.sources||[]).filter(s=>s.url).slice(0,5);
-      if(!sources.length){addMessage('نتیجه قابل استفاده‌ای پیدا نشد. می‌توانی سؤال را دقیق‌تر بنویسی.','bot');}
-      else{
-        addMessage('این سؤال در دانش محلی من نبود. این چند منبع مرتبط را پیدا کردم. متن زیر گزیده کوتاه از صفحه‌هاست؛ برای جزئیات کامل، لینک منبع را باز کن.','bot','جست‌وجوی آنلاین انجام شد');
-        const last=$('messages').lastElementChild;renderSources(last,sources);
+  const question=String(q||'').trim();
+  if(busy||!question)return;
+  busy=true;$('question').value='';addMessage(question,'user');
+  const local=findLocal(question);
+  try{
+    if(local&&!settings.alwaysSearch){
+      addMessage(local.item[1],'bot','پاسخ از دانش محلی · میزان تطبیق '+Math.round(local.score*100)+'٪');
+      return;
+    }
+    if(settings.workerUrl&&settings.webEnabled){
+      const loading=addMessage(local?'دارم پاسخ محلی را با جست‌وجوی وب به‌روز می‌کنم...':'در دانش محلی پاسخ مطمئنی پیدا نکردم؛ دارم در وب جست‌وجو می‌کنم...','bot');
+      try{
+        const data=await askWeb(question);loading.remove();
+        const sources=(Array.isArray(data.sources)?data.sources:[]).filter(s=>s&&s.url).slice(0,5);
+        if(data.answer){
+          const answer=addMessage(data.answer,'bot','پاسخ بر پایه جست‌وجوی وب · Cloudflare Workers AI');
+          renderSources(answer,sources);
+        }else if(sources.length){
+          const answer=addMessage('منابع وب پیدا شدند، اما مدل پاسخ‌ساز نتوانست پاسخ را جمع‌بندی کند. گزیده‌ها را در منابع زیر ببین.','bot','جست‌وجوی آنلاین انجام شد');
+          renderSources(answer,sources);
+        }else if(local){
+          addMessage(local.item[1],'bot','پاسخ پشتیبان از دانش محلی · وب نتیجه‌ای برنگرداند');
+        }else{
+          addMessage('نتیجه قابل استفاده‌ای پیدا نشد. می‌توانی سؤال را دقیق‌تر بنویسی.','bot');
+          addGoogleLink(question);
+        }
+      }catch(err){
+        loading.remove();
+        if(local)addMessage(local.item[1],'bot','پاسخ پشتیبان از دانش محلی');
+        addMessage('جست‌وجوی خودکار در دسترس نیست. '+err.message+'\nمی‌توانی فعلاً جست‌وجوی دستی را باز کنی.','bot');
+        addGoogleLink(question);
       }
-    }catch(err){loading.remove();addMessage('جست‌وجوی خودکار در دسترس نیست. '+(err.message==='WEB_NOT_CONFIGURED'?'آدرس سرویس جست‌وجو تنظیم نشده.':err.message)+'\nمی‌توانی فعلاً از جست‌وجوی دستی گوگل استفاده کنی.','bot');addGoogleLink(q)}
-  }else{
-    addMessage('برای این سؤال پاسخ مناسبی در دانش محلی پیدا نکردم و جست‌وجوی وب هم تنظیم نشده است. می‌توانی پاسخ درست را از بخش «آموزش پاسخ جدید» به من اضافه کنی.','bot');addGoogleLink(q);
+      return;
+    }
+    if(local){
+      const reason=settings.workerUrl?'جست‌وجوی وب خاموش است':'آدرس جست‌وجوی وب تنظیم نشده';
+      addMessage(local.item[1],'bot','پاسخ از دانش محلی · '+reason);
+    }else{
+      addMessage('برای این سؤال پاسخ مناسبی در دانش محلی پیدا نکردم و جست‌وجوی وب هم تنظیم نشده است. می‌توانی پاسخ درست را از بخش «آموزش پاسخ جدید» به من اضافه کنی.','bot');
+      addGoogleLink(question);
+    }
+  }finally{
+    busy=false;
   }
-  busy=false;
 }
 function addGoogleLink(q){const a=document.createElement('a');a.href='https://www.google.com/search?q='+encodeURIComponent(q);a.target='_blank';a.rel='noopener noreferrer';a.textContent='باز کردن همین جست‌وجو در گوگل';a.style.cssText='display:block;color:#8fc8ff;margin:8px 12px 12px;text-decoration:none;font-size:13px';$('messages').appendChild(a)}
 $('chatForm').addEventListener('submit',e=>{e.preventDefault();sendQuestion($('question').value)});
@@ -430,13 +467,13 @@ document.querySelectorAll('.suggestions button').forEach(b=>b.addEventListener('
 $('settingsBtn').onclick=()=>$('settingsPanel').classList.toggle('open');
 $('knowledgeBtn').onclick=()=>$('knowledgePanel').classList.toggle('open');
 $('cancelKnowledge').onclick=()=>$('knowledgePanel').classList.remove('open');
-$('saveSettings').onclick=()=>{settings={workerUrl:$('workerUrl').value.trim(),webEnabled:$('webEnabled').checked};localStorage.setItem(STORAGE_SETTINGS,JSON.stringify(settings));updateCounts();addMessage('تنظیمات ذخیره شد.','bot')};
-$('testSearch').onclick=async()=>{settings={workerUrl:$('workerUrl').value.trim(),webEnabled:$('webEnabled').checked};localStorage.setItem(STORAGE_SETTINGS,JSON.stringify(settings));if(!settings.workerUrl){alert('اول آدرس Worker را وارد کن.');return}try{const d=await askWeb('آزمایش اتصال');alert('اتصال برقرار شد. تعداد نتیجه‌ها: '+((d.sources||[]).length))}catch(e){alert('اتصال ناموفق بود: '+e.message)}};
+$('saveSettings').onclick=()=>{settings={workerUrl:$('workerUrl').value.trim(),webEnabled:$('webEnabled').checked,alwaysSearch:$('alwaysSearch').checked};localStorage.setItem(STORAGE_SETTINGS,JSON.stringify(settings));updateCounts();addMessage('تنظیمات ذخیره شد.','bot')};
+$('testSearch').onclick=async()=>{settings={workerUrl:$('workerUrl').value.trim(),webEnabled:$('webEnabled').checked,alwaysSearch:$('alwaysSearch').checked};localStorage.setItem(STORAGE_SETTINGS,JSON.stringify(settings));if(!settings.workerUrl){alert('اول آدرس Worker را وارد کن.');return}try{const d=await askWeb('آزمایش اتصال',true);alert('اتصال برقرار شد. تعداد نتیجه‌ها: '+((d.sources||[]).length))}catch(e){alert('اتصال ناموفق بود: '+e.message)}};
 $('saveKnowledge').onclick=()=>{const q=$('newQuestion').value.trim(),a=$('newAnswer').value.trim();if(q.length<3||a.length<3){alert('سؤال و پاسخ را کامل وارد کن.');return}customKnowledge.push([q,a,'آموزش کاربر']);localStorage.setItem(STORAGE_KNOW,JSON.stringify(customKnowledge));$('newQuestion').value='';$('newAnswer').value='';$('knowledgePanel').classList.remove('open');updateCounts();addMessage('پاسخ تازه در دانش محلی ذخیره شد. از این به بعد سؤال‌های شبیه آن را با همین پاسخ جواب می‌دهم.','bot')};
 $('clearBtn').onclick=()=>{if(confirm('گفت‌وگوی فعلی پاک شود؟')){$('messages').innerHTML='';}};
 $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,knowledge:customKnowledge},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dana-knowledge.json';a.click();URL.revokeObjectURL(a.href)};
 $('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());const arr=Array.isArray(data)?data:data.knowledge;if(!Array.isArray(arr))throw new Error('فرمت فایل درست نیست');let count=0;for(const item of arr){if(Array.isArray(item)&&item.length>=2&&typeof item[0]==='string'&&typeof item[1]==='string'){customKnowledge.push([item[0],item[1],String(item[2]||'واردشده')]);count++}}localStorage.setItem(STORAGE_KNOW,JSON.stringify(customKnowledge));updateCounts();addMessage(count+' پاسخ به دانش محلی اضافه شد.','bot')}catch(err){alert('فایل خوانده نشد: '+err.message)}e.target.value=''};
-$('workerUrl').value=settings.workerUrl||'';$('webEnabled').checked=settings.webEnabled!==false;updateCounts();
+$('workerUrl').value=settings.workerUrl||'';$('webEnabled').checked=settings.webEnabled!==false;$('alwaysSearch').checked=settings.alwaysSearch===true;updateCounts();
 </script>
 </body>
 </html>

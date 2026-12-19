@@ -8,3 +8,4 @@ binding = "AI"
 [vars]
 SEARCH_PROVIDER = "ceramic"
 AI_GATEWAY_ID = "default"
+AI_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast"
